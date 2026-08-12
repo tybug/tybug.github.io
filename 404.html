@@ -9,13 +9,17 @@
 
     <script>
         window.onload = function () {
-            const destination = window.location.href;
-            if (window.location.href.includes("tybug.github.io")) {
+            if (window.location.pathname.startsWith("/ossapi")) {
+                // ossapi docs moved with the account rename
                 const redirectLocation = window.location.href.replace(
                     "tybug.github.io",
                     "liam-devoe.github.io"
                 );
-                document.getElementById("body").innerHTML = "ossapi has moved from the tybug.github.io to liam-devoe.github.io. <br/><br/>Redirecting to " + redirectLocation + " ...";
+                document.getElementById("body").innerHTML = "ossapi has moved from tybug.github.io to liam-devoe.github.io. <br/><br/>Redirecting to " + redirectLocation + " ...";
+                window.location.href = redirectLocation;
+            } else {
+                const redirectLocation = "https://tybug.dev" + window.location.pathname + window.location.search + window.location.hash;
+                document.getElementById("body").innerHTML = "Redirecting to " + redirectLocation + " ...";
                 window.location.href = redirectLocation;
             }
         }
